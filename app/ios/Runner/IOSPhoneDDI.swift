@@ -20,8 +20,8 @@ final class IOSPhoneDDICache {
     let bytes: Int64
     let sha256: String
   }
-  static let catalogID = "ddi-e2aaeac89ca8fa56c2fa1f144d182994e07a525b-v1"
-  static let sourceCommit = "e2aaeac89ca8fa56c2fa1f144d182994e07a525b"
+  static let catalogID = "ddi-a9ae4c1c47105d195d860badf04c0e2a835b99d8-v1"
+  static let sourceCommit = "a9ae4c1c47105d195d860badf04c0e2a835b99d8"
   static let shared = IOSPhoneDDICache()
   private let root: URL
   private let anchor: URL
@@ -49,25 +49,25 @@ final class IOSPhoneDDICache {
     switch variant {
     case .personalized:
       return [
-        Asset(key: "manifest", filename: "BuildManifest.plist", bytes: 801_505,
-          sha256: "8edd4a2f4f4ef1fbd7bfe49785d8badc673d1395d1d94d85b132ca8ab5ecaf54"),
-        Asset(key: "image", filename: "Image.dmg", bytes: 15_733_248,
-          sha256: "05fd807da5e19f030fa4941f24800c965c6c77982ab572dd5d1ef778fb69f9ca"),
-        Asset(key: "trustCache", filename: "Image.dmg.trustcache", bytes: 1_895,
-          sha256: "36af60889ff5a737874a26daeb8e1a0139ebfebec6ec2e4d8f6a3c1bf1dce35c"),
+        Asset(key: "manifest", filename: "BuildManifest.plist", bytes: 800_656,
+          sha256: "3c4eee2be4a0a853044dc32dbbd62699302b1dfd317aaf4f1cf36368b7639bb0"),
+        Asset(key: "image", filename: "Image.dmg", bytes: 17_084_416,
+          sha256: "0de55b0ccde9d5790c9c9f4e1a413225443fce7ea75acb503aca11e7d8156646"),
+        Asset(key: "trustCache", filename: "Image.dmg.trustcache", bytes: 1_851,
+          sha256: "f0fb56da2829f69b8aae113584349635738e68d77c82a726ed72040890f16bf4"),
       ]
     case .cryptex:
       return [
-        Asset(key: "manifest", filename: "BuildManifest.plist", bytes: 804_946,
-          sha256: "27385d7582b03b36bb3104e22b520aee0c47d72fecb4e8ecfe12ef5d966c7012"),
-        Asset(key: "image", filename: "Image.dmg", bytes: 15_895_040,
-          sha256: "873097f695a8b9734e2abc54f795a8874d40ff6fd11208ecb01ef29534c7c176"),
-        Asset(key: "trustCache", filename: "Image.dmg.trustcache", bytes: 1_895,
-          sha256: "f7f21986074eee03a215aca16ecfc78d6bf183600d8a0d2fb691f9896782e6f0"),
-        Asset(key: "info", filename: "Image.dmg.cryptex_info", bytes: 430,
-          sha256: "edf49aef55aacc063d4d7be05b713bb545ce2993b3f62bcc15eccd75e610ee6c"),
+        Asset(key: "manifest", filename: "BuildManifest.plist", bytes: 804_097,
+          sha256: "537391eb2f37e604fc693f422c1568af97220067853e663391ba3e8258569d6e"),
+        Asset(key: "image", filename: "Image.dmg", bytes: 17_239_040,
+          sha256: "500d4139f7963650e6c796d950267ed38909e7d183ad26bba073257529bfe173"),
+        Asset(key: "trustCache", filename: "Image.dmg.trustcache", bytes: 1_851,
+          sha256: "2719aa3f1c99245432512116fb8a56d55ec224c706e545772d4c17c1233ac475"),
+        Asset(key: "info", filename: "Image.dmg.cryptex_info", bytes: 428,
+          sha256: "0180ee20ce5daa7978fe38f24c742361726789ea6af82c3c1d2afc480734a531"),
         Asset(key: "rootHash", filename: "Image.dmg.root_hash", bytes: 229,
-          sha256: "3543fad2805b88119695c417e12679380b3b5a2742994bbcc839c8e2de5d7302"),
+          sha256: "5f3281961396be5fe008e11641ffc25c7db24c11d3789ff0c4ff0fa6d47b94ca"),
       ]
     }
   }
