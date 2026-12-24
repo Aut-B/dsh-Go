@@ -18,7 +18,7 @@ use sha2::{Digest, Sha256, Sha384};
 
 use crate::{DDI, Failure, Tunnel};
 
-pub(crate) const CATALOG_ID: &str = "ddi-e2aaeac89ca8fa56c2fa1f144d182994e07a525b-v1";
+pub(crate) const CATALOG_ID: &str = "ddi-a9ae4c1c47105d195d860badf04c0e2a835b99d8-v1";
 const INTEGRITY: Failure = Failure("ERR_PHONE_DDI_INTEGRITY");
 const UNSUPPORTED: Failure = Failure("ERR_PHONE_DDI_UNSUPPORTED_DEVICE");
 const PERSONALIZATION: Failure = Failure("ERR_PHONE_DDI_PERSONALIZATION");
@@ -106,14 +106,14 @@ impl DdiCache {
 // blobs. The mirror redistributes Apple's DDI; it is not an Apple download host.
 fn expected(variant: Variant, name: &str) -> &'static str {
     match (variant, name) {
-        (Variant::Personalized, "BuildManifest.plist") => "8edd4a2f4f4ef1fbd7bfe49785d8badc673d1395d1d94d85b132ca8ab5ecaf54",
-        (Variant::Personalized, "Image.dmg") => "05fd807da5e19f030fa4941f24800c965c6c77982ab572dd5d1ef778fb69f9ca",
-        (Variant::Personalized, "Image.dmg.trustcache") => "36af60889ff5a737874a26daeb8e1a0139ebfebec6ec2e4d8f6a3c1bf1dce35c",
-        (Variant::Cryptex, "BuildManifest.plist") => "27385d7582b03b36bb3104e22b520aee0c47d72fecb4e8ecfe12ef5d966c7012",
-        (Variant::Cryptex, "Image.dmg") => "873097f695a8b9734e2abc54f795a8874d40ff6fd11208ecb01ef29534c7c176",
-        (Variant::Cryptex, "Image.dmg.trustcache") => "f7f21986074eee03a215aca16ecfc78d6bf183600d8a0d2fb691f9896782e6f0",
-        (Variant::Cryptex, "Image.dmg.cryptex_info") => "edf49aef55aacc063d4d7be05b713bb545ce2993b3f62bcc15eccd75e610ee6c",
-        (Variant::Cryptex, "Image.dmg.root_hash") => "3543fad2805b88119695c417e12679380b3b5a2742994bbcc839c8e2de5d7302",
+        (Variant::Personalized, "BuildManifest.plist") => "3c4eee2be4a0a853044dc32dbbd62699302b1dfd317aaf4f1cf36368b7639bb0",
+        (Variant::Personalized, "Image.dmg") => "0de55b0ccde9d5790c9c9f4e1a413225443fce7ea75acb503aca11e7d8156646",
+        (Variant::Personalized, "Image.dmg.trustcache") => "f0fb56da2829f69b8aae113584349635738e68d77c82a726ed72040890f16bf4",
+        (Variant::Cryptex, "BuildManifest.plist") => "537391eb2f37e604fc693f422c1568af97220067853e663391ba3e8258569d6e",
+        (Variant::Cryptex, "Image.dmg") => "500d4139f7963650e6c796d950267ed38909e7d183ad26bba073257529bfe173",
+        (Variant::Cryptex, "Image.dmg.trustcache") => "2719aa3f1c99245432512116fb8a56d55ec224c706e545772d4c17c1233ac475",
+        (Variant::Cryptex, "Image.dmg.cryptex_info") => "0180ee20ce5daa7978fe38f24c742361726789ea6af82c3c1d2afc480734a531",
+        (Variant::Cryptex, "Image.dmg.root_hash") => "5f3281961396be5fe008e11641ffc25c7db24c11d3789ff0c4ff0fa6d47b94ca",
         _ => "",
     }
 }
@@ -122,13 +122,13 @@ fn expected(variant: Variant, name: &str) -> &'static str {
 // length before allocating or reading; a broad format maximum is not needed.
 fn expected_bytes(variant: Variant, name: &str) -> usize {
     match (variant, name) {
-        (Variant::Personalized, "BuildManifest.plist") => 801_505,
-        (Variant::Personalized, "Image.dmg") => 15_733_248,
-        (Variant::Personalized, "Image.dmg.trustcache") => 1895,
-        (Variant::Cryptex, "BuildManifest.plist") => 804_946,
-        (Variant::Cryptex, "Image.dmg") => 15_895_040,
-        (Variant::Cryptex, "Image.dmg.trustcache") => 1895,
-        (Variant::Cryptex, "Image.dmg.cryptex_info") => 430,
+        (Variant::Personalized, "BuildManifest.plist") => 800_656,
+        (Variant::Personalized, "Image.dmg") => 17_084_416,
+        (Variant::Personalized, "Image.dmg.trustcache") => 1851,
+        (Variant::Cryptex, "BuildManifest.plist") => 804_097,
+        (Variant::Cryptex, "Image.dmg") => 17_239_040,
+        (Variant::Cryptex, "Image.dmg.trustcache") => 1851,
+        (Variant::Cryptex, "Image.dmg.cryptex_info") => 428,
         (Variant::Cryptex, "Image.dmg.root_hash") => 229,
         _ => 0,
     }
